@@ -15,9 +15,12 @@
   --radius:12px; --serif:"Source Serif 4",Georgia,serif; --sans:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
 }
 @media (prefers-color-scheme: dark){
-  :root{--bg:#121417; --panel:#1a1d21; --ink:#e8e6e1; --muted:#a2a8b0; --line:#2c3036; --soft:#22262b;
+  :root:not([data-theme="light"]){--bg:#121417; --panel:#1a1d21; --ink:#e8e6e1; --muted:#a2a8b0; --line:#2c3036; --soft:#22262b;
   --redbg:#2a1717; --amberbg:#2a2214; --greenbg:#15241a; --shadow:0 1px 2px rgba(0,0,0,.3);}
 }
+:root[data-theme="dark"]{--bg:#121417; --panel:#1a1d21; --ink:#e8e6e1; --muted:#a2a8b0; --line:#2c3036; --soft:#22262b;
+  --redbg:#2a1717; --amberbg:#2a2214; --greenbg:#15241a; --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -175,7 +178,95 @@ ol.refs a:hover{text-decoration:underline}
 .learn-figure img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain}
 .learn-figure figcaption{font-size:12.5px;line-height:1.45;color:var(--muted);margin:8px 4px 0}
 @media(max-width:600px){.learn-figure{padding:8px}.learn-figure img{max-height:260px}}
+/* Header tools: saved list + theme */
+.tools{display:flex;gap:6px;flex-shrink:0}
+.iconbtn{position:relative;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 11px;cursor:pointer;font-size:13.5px;font-weight:500;color:var(--muted)}
+.iconbtn:hover{color:var(--ink);border-color:var(--accent)}
+.iconbtn svg{width:16px;height:16px}
+.cnt{display:none;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.cnt.show{display:inline-block}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(380px,92vw);background:var(--panel);border-left:1px solid var(--line);box-shadow:-10px 0 30px rgba(0,0,0,.15);z-index:70;transform:translateX(105%);transition:transform .2s;display:flex;flex-direction:column}
+body.saved .drawer{transform:none}
+.dscrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:65}
+body.saved .dscrim{display:block}
+.drawer header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.drawer header b{font-family:var(--serif);font-size:20px}
+.drawer .dbody{overflow:auto;padding:10px 12px 20px;flex:1}
+.sitem{display:flex;align-items:flex-start;gap:10px;padding:10px 8px;border-bottom:1px solid var(--line)}
+.sitem a{flex:1;text-decoration:none}
+.sitem a b{display:block;font-weight:600;font-size:14.5px}
+.sitem a small{color:var(--muted);font-size:12px}
+.xbtn{border:0;background:none;cursor:pointer;color:var(--muted);font-size:18px;line-height:1;padding:2px 6px;border-radius:6px}
+.xbtn:hover{background:var(--soft);color:var(--ink)}
+.savebtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 13px;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);vertical-align:middle}
+.savebtn:hover{border-color:var(--accent);color:var(--ink)}
+.savebtn.on{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:var(--accent);color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13.5px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sidetop{display:flex;align-items:center;justify-content:space-between}
+.sidetop button{border:0;background:none;color:var(--accent);font-size:12px;font-weight:600;cursor:pointer;padding:4px 8px;border-radius:6px}
+.sidetop button:hover{background:var(--soft)}
+.emerg .ehead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.emerg .ehead h3{margin:0}
+.emerg .ehead a{font-size:13px;font-weight:600;color:var(--red);text-decoration:none}
+.emerg .ehead a:hover{text-decoration:underline}
+a.chip{text-decoration:none;display:inline-block}
+/* Symptom finder options */
+.symopts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:13.5px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:var(--panel);padding:6px 12px;cursor:pointer;font-size:13px;font-weight:500;color:var(--muted)}
+.seg button.on{background:var(--accent);color:#fff}
+.urg{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-weight:500}
+.urg input{accent-color:var(--red);width:16px;height:16px}
+/* Brain map */
+.bmap{display:grid;grid-template-columns:minmax(260px,1fr) 1fr;gap:18px;align-items:start}
+.bmap svg{width:100%;height:auto;display:block}
+.bmap .rg{cursor:pointer;transition:opacity .15s}
+.bmap .rg path,.bmap .rg ellipse{stroke:var(--panel);stroke-width:2;transition:filter .15s,opacity .15s}
+.bmap .rg:hover path,.bmap .rg:hover ellipse{filter:brightness(1.1)}
+.bmap .rg:focus{outline:none}
+.bmap .rg:focus-visible path,.bmap .rg:focus-visible ellipse{stroke:var(--ink);stroke-width:3}
+.bmap.sel .rg{opacity:.38}
+.bmap.sel .rg.on{opacity:1}
+.bmap .lbl{font-size:12px;font-weight:600;fill:#fff;pointer-events:none;font-family:var(--sans)}
+.bmap .deep ellipse{stroke-dasharray:5 4;stroke:#fff}
+.rinfo h3{font-family:var(--serif);font-size:20px;margin:0 0 2px}
+.rinfo .sup{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.rinfo dt{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin-top:10px}
+.rinfo dd{margin:3px 0 0;font-size:14px}
+.rbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rbtns button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 11px;font-size:12.5px;cursor:pointer;font-weight:500}
+.rbtns button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+/* Quiz */
+.qz{padding:14px 0;border-bottom:1px solid var(--line)}
+.qz:last-child{border-bottom:0}
+.qz p.q{margin:0 0 10px;font-weight:600}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qopts button{text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 12px;font-size:13.5px;cursor:pointer}
+.qopts button:hover:not(:disabled){border-color:var(--accent)}
+.qopts button:disabled{cursor:default}
+.qopts button.ok{background:var(--greenbg);border-color:var(--green);font-weight:600}
+.qopts button.no{background:var(--redbg);border-color:var(--red)}
+.qexp{margin:10px 0 0;font-size:13.5px;padding:10px 12px;border-radius:10px;background:var(--soft)}
+.qscore{font-weight:600;color:var(--accent)}
+/* GCS */
+.gcs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gcs fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0}
+.gcs legend{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;padding:0 4px}
+.gcs label{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:13.5px;cursor:pointer}
+.gcs input{margin-top:4px;accent-color:var(--accent)}
+.gcsout{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:14px;padding:12px 16px;border-radius:12px;border:1px solid var(--line)}
+.gcsout b{font-family:var(--serif);font-size:32px;line-height:1}
+.gcsout.mild{background:var(--greenbg)}.gcsout.mod{background:var(--amberbg)}.gcsout.sev{background:var(--redbg)}
+.search{min-width:200px}
+@media (max-width:1500px){.iconbtn .tx{display:none}.iconbtn{padding:8px 10px}}
+.toplinks a{white-space:nowrap}
+@media (max-width:1360px) and (min-width:901px){.toplinks a{padding:7px 8px;font-size:13.5px}.topin{gap:10px}}
+@media (max-width:1200px) and (min-width:901px){.brand span{display:none}.search{min-width:150px}.toplinks{gap:0}.toplinks a{padding:7px 6px;font-size:13px}}
+@media (max-width:900px){.bmap{grid-template-columns:1fr}.gcs{grid-template-columns:1fr}.qopts{grid-template-columns:1fr}.topin{flex-wrap:wrap;row-gap:8px}.tools{margin-left:auto}.search{order:10;flex:1 1 100%;max-width:none;min-width:0}aside.side{top:0;height:100vh}}
+@media print{header.top,aside.side,.drawer,.dscrim,.toast,.toc,.pager,.savebtn{display:none!important}.layout{display:block}main{padding:0}}
 </style>
+<script>try{var t=JSON.parse(localStorage.getItem("neuroatlas_theme"));if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
 <header class="top"><div class="topin">
@@ -197,8 +288,15 @@ ol.refs a:hover{text-decoration:underline}
     <input id="q" type="search" placeholder="Search diseases, symptoms, drugs…  (press /)" autocomplete="off" aria-label="Search">
     <div class="results" id="results"></div>
   </div>
+  <div class="tools">
+    <button class="iconbtn" id="savedbtn" aria-label="Open saved study list" title="Saved study list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span class="tx">Saved</span><span class="cnt" id="savedcnt"></span></button>
+    <button class="iconbtn" id="themebtn" aria-label="Switch light or dark mode" title="Light / dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="themeico" d=""/></svg></button>
+  </div>
 </div></header>
 <div class="scrim" id="scrim"></div>
+<div class="dscrim" id="dscrim"></div>
+<aside class="drawer" id="drawer" aria-label="Saved study list"><header><b>Saved study list</b><button class="xbtn" id="drawerx" aria-label="Close">×</button></header><div class="dbody" id="savedlist"></div></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="layout">
   <aside class="side" id="side"></aside>
   <main><div class="wrap" id="view"></div></main>
@@ -1537,7 +1635,7 @@ const view=$("#view");
 
 /* ---------- Sidebar ---------- */
 function buildSide(){
-  let h='<h4>Areas of neurology</h4>';
+  let h='<div class="sidetop"><h4>Areas of neurology</h4><button id="collapseall" type="button">Collapse all</button></div>';
   AREAS.forEach(a=>{
     h+=`<div class="tarea" data-a="${a.id}"><button data-toggle="${a.id}"><span class="dot" style="background:${a.color}"></span>${esc(a.short)}${a.subs.some(s=>s.diseases.some(d=>NEW_IDS.has(d.id)))?NEWB:""}<span class="chev">▶</span></button><div class="tsub"><a href="#a-${a.id}" style="font-weight:600">Overview</a>`;
     a.subs.forEach(s=>{h+=`<div class="sl">${esc(s.name)}</div>`;s.diseases.forEach(d=>{h+=`<a href="#d-${d.id}" data-d="${d.id}">${esc(d.name)}${NEW_IDS.has(d.id)?NEWB:""}</a>`;});});
@@ -1545,6 +1643,7 @@ function buildSide(){
   });
   $("#side").innerHTML=h;
   $("#side").addEventListener("click",e=>{
+    if(e.target.closest("#collapseall")){document.querySelectorAll(".tarea.open").forEach(el=>el.classList.remove("open"));return;}
     const t=e.target.closest("[data-toggle]");
     if(t){t.parentElement.classList.toggle("open");return;}
     if(e.target.closest("a"))document.body.classList.remove("nav");
@@ -1561,15 +1660,47 @@ function markSide(areaId,dId){
 
 /* ---------- Helpers ---------- */
 const list=(arr)=>`<ul class="clean">${arr.map(x=>`<li>${esc(x)}${NEW_TXT.has(x)?NEWB:""}</li>`).join("")}</ul>`;
+/* Latest dated entry in a condition's Recent updates, e.g. "Nov 2026" (entries start "Mon YYYY:" or "YYYY:") */
+const MON_RE=/^(Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]*\.? (\d{4})|^(\d{4})\b/;
+function lastUpd(d){
+  let best=null;
+  (d.upd||[]).forEach(s=>{const m=String(s).match(MON_RE);if(!m)return;
+    const y=+(m[2]||m[3]),mi=m[1]?MON.findIndex(x=>x.slice(0,3)===m[1].slice(0,3)):-1,k=y*12+(mi<0?0:mi);
+    if(!best||k>best.k)best={k,label:mi<0?String(y):MON[mi]+" "+y};});
+  return best?best.label:null;
+}
 function dcard(d,extra=""){
-  return `<a class="card dcard" href="#d-${d.id}" style="--c:${d.area.color}"><b>${esc(d.name)}${NEW_IDS.has(d.id)?NEWB:""}</b><p>${esc(d.ov)}</p>${d.upd?'<span class="badge">Updated 2025–26</span>':""}${extra}</a>`;
+  const lu=d.upd?lastUpd(d):null;
+  return `<a class="card dcard" href="#d-${d.id}" style="--c:${d.area.color}"><b>${esc(d.name)}${NEW_IDS.has(d.id)?NEWB:""}</b><p>${esc(d.ov)}</p>${d.upd?`<span class="badge" title="Latest development listed under Recent updates">${lu?"Latest update: "+lu:"Has recent updates"}</span>`:""}${extra}</a>`;
 }
 function setTitle(t){document.title=t?t+" — NeuroAtlas":"NeuroAtlas — An Interactive Guide to Neurology";}
 function disclaimer(){return `<div class="disc"><b>Educational resource, not medical advice.</b> Content summarizes published guidelines and regulatory news as of ${AS_OF}. Treatments, doses and approvals change, and choices depend on the individual — always consult a qualified clinician. If you think someone is having a stroke, seizure lasting over 5 minutes, or other emergency, call 911 (or your local emergency number).</div>`;}
 function befast(){
   const L=[["B","Balance","Sudden loss of balance"],["E","Eyes","Vision loss or double"],["F","Face","Drooping on one side"],["A","Arm","Weakness or numbness"],["S","Speech","Slurred or confused"],["T","Time","Call 911 now"]];
-  return `<div class="emerg"><h3>⚠ Recognize a stroke — BE FAST</h3><div class="befast">${L.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span><small>${x[2]}</small></div>`).join("")}</div><p class="note" style="margin:10px 0 0">Also seek emergency care for: thunderclap ("worst ever") headache, a seizure longer than 5 minutes, fever with stiff neck and confusion, sudden weakness spreading up the legs with breathing trouble.</p></div>`;
+  return `<div class="emerg"><div class="ehead"><h3>⚠ Recognize a stroke — BE FAST</h3><a href="#d-acute-ischemic-stroke">Acute stroke: what happens next →</a></div><div class="befast">${L.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span><small>${x[2]}</small></div>`).join("")}</div><p class="note" style="margin:10px 0 0">Also seek emergency care for: thunderclap ("worst ever") headache, a seizure longer than 5 minutes, fever with stiff neck and confusion, sudden weakness spreading up the legs with breathing trouble.</p></div>`;
 }
+
+/* ---------- Saved study list (kept in this browser only) ---------- */
+const store={get(k,f){try{const v=localStorage.getItem(k);return v==null?f:JSON.parse(v);}catch(e){return f;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const SAVED=new Set((store.get("neuroatlas_saved",[])||[]).filter(id=>D[id]));
+function saveBtn(id){const on=SAVED.has(id);return `<button type="button" class="savebtn${on?" on":""}" data-save="${id}" aria-pressed="${on}">${on?"★ Saved":"☆ Save to study list"}</button>`;}
+let toastT;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2200);}
+function drawSaved(){
+  const c=$("#savedcnt");c.textContent=SAVED.size;c.classList.toggle("show",SAVED.size>0);
+  const ids=[...SAVED].filter(id=>D[id]);
+  $("#savedlist").innerHTML=ids.length?ids.map(id=>{const d=D[id];return `<div class="sitem"><span class="dot" style="background:${d.area.color};margin-top:6px"></span><a href="#d-${d.id}"><b>${esc(d.name)}</b><small>${esc(d.area.name)} · ${esc(d.sub.name)}</small></a><button class="xbtn" data-unsave="${d.id}" aria-label="Remove ${esc(d.name)}">×</button></div>`;}).join("")+`<p class="note" style="margin:14px 8px 0">Saved in this browser only. Clearing site data removes the list.</p>`
+  :`<p class="note" style="margin:10px 8px">Nothing saved yet. Open any condition and choose <b>☆ Save to study list</b> to collect topics to review later.</p>`;
+}
+function toggleSave(id){
+  const d=D[id];if(!d)return;
+  if(SAVED.has(id)){SAVED.delete(id);toast("Removed "+d.name);}else{SAVED.add(id);toast("Saved "+d.name+" to your study list");}
+  store.set("neuroatlas_saved",[...SAVED]);drawSaved();
+  document.querySelectorAll(`[data-save="${id}"]`).forEach(b=>b.outerHTML=saveBtn(id));
+}
+/* Light / dark mode: follows the device until the reader picks one */
+function isDark(){const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;}
+function drawThemeIcon(){$("#themeico").setAttribute("d",isDark()?"M12 4V2m0 20v-2m8-8h2M2 12h2m13.7-5.7 1.4-1.4M4.9 19.1l1.4-1.4m0-11.4L4.9 4.9m14.2 14.2-1.4-1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z":"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z");}
 
 /* ---------- Views ---------- */
 function home(){
@@ -1580,8 +1711,8 @@ function home(){
   h+=befast();
   h+=`<div class="subhead"><h2>Explore the nervous system</h2><span>Two levels of depth · public and professional</span></div>
   <div class="grid">
-    <a class="card acard" href="#learn" style="--c:#1971c2"><b>Learning center</b><p>Brain anatomy, neural signaling, neuroimmune biology, pain pathways and brain networks. Start with plain-language explanations and expand into scientific detail.</p><span class="n">Foundations &amp; interactive learning →</span></a>
-    <a class="card acard" href="#clinical" style="--c:#2b8a3e"><b>Clinical &amp; research library</b><p>Diagnostic tests, medication principles, clinical guidelines, emerging therapies, trials and condition coverage priorities.</p><span class="n">Clinical tools &amp; research →</span></a>
+    <a class="card acard" href="#learn" style="--c:#1971c2"><b>Learning center</b><p>Brain anatomy, neural signaling, neuroimmune biology, pain pathways and brain networks. Start with plain-language explanations, explore the interactive brain map, and test yourself with localization cases.</p><span class="n">Foundations &amp; interactive learning →</span></a>
+    <a class="card acard" href="#clinical" style="--c:#2b8a3e"><b>Clinical &amp; research library</b><p>Diagnostic tests, a Glasgow Coma Scale calculator, medication principles, emerging therapies, trials and a side-by-side disease comparison.</p><span class="n">Clinical tools &amp; research →</span></a>
   </div>`;
   h+=`<div class="subhead"><h2>Major areas</h2><span>Select an area to drill down</span></div><div class="grid">`;
   AREAS.forEach(a=>{const n=a.subs.reduce((k,s)=>k+s.diseases.length,0);h+=`<a class="card acard" href="#a-${a.id}" style="--c:${a.color}"><b>${esc(a.name)}</b><p>${esc(a.blurb)}</p><span class="n">${a.subs.length} sub-areas · ${n} conditions →</span></a>`;});
@@ -1605,10 +1736,11 @@ function disease(d){
   if(d.red)secs.push(["red","Red flags"]);
   secs.push(["dx","Diagnosis"]); if(DD[d.id])secs.push(["dd","Differential diagnosis"]); secs.push(["tx","Treatment"]); if(d.upd)secs.push(["upd","Recent updates"]); secs.push(["refs","References"]);
   let h=`<div class="crumbs"><a href="#home">Home</a>›<a href="#a-${a.id}">${esc(a.name)}</a>›<span>${esc(d.sub.name)}</span></div>`;
-  h+=`<div style="--c:${a.color}"><h1>${esc(d.name)}${NEW_IDS.has(d.id)?`<span class="newb big">Updated ${fmtDate(SITE_UPDATED)}</span>`:""}</h1>${d.aka?`<p class="aka">Also called: ${esc(d.aka)}</p>`:""}`;
+  h+=`<div style="--c:${a.color}"><h1>${esc(d.name)}${NEW_IDS.has(d.id)?`<span class="newb big">Updated ${fmtDate(SITE_UPDATED)}</span>`:""}</h1>${d.aka?`<p class="aka">Also called: ${esc(d.aka)}</p>`:""}<p style="margin:0 0 12px">${saveBtn(d.id)}</p>`;
   h+=`<div class="toc">${secs.map(s=>`<a href="#d-${d.id}" data-jump="x-${s[0]}">${s[1]}</a>`).join("")}</div>`;
   h+=`<p class="lede sec" id="x-ov" style="color:var(--ink);margin-top:16px">${esc(d.ov)}</p>`;
-  h+=`<div class="two"><div class="card sec" id="x-sx"><h3>Symptoms</h3>${list(d.sx)}</div><div class="card k-early sec" id="x-early"><h3>Early signs &amp; warning clues</h3>${list(d.early)}</div></div>`;
+  const tagChips=(d.tags||[]).filter(t=>t!=="emergency");
+  h+=`<div class="two"><div class="card sec" id="x-sx"><h3>Symptoms</h3>${list(d.sx)}${tagChips.length?`<p class="note" style="margin:12px 0 6px">Find other conditions with these symptoms:</p><div class="chips">${tagChips.map(t=>`<a class="chip" href="#sym-${encodeURIComponent(t)}">${esc(t)} →</a>`).join("")}</div>`:""}</div><div class="card k-early sec" id="x-early"><h3>Early signs &amp; warning clues</h3>${list(d.early)}</div></div>`;
   if(d.red)h+=`<div class="card k-red sec" id="x-red" style="margin-top:14px"><h3>⚠ Red flags — seek urgent care</h3>${list(d.red)}</div>`;
   h+=`<h2 class="sec" id="x-dx">Diagnosis</h2><div class="card">${list(d.dx)}</div>`;
   if(DD[d.id])h+=`<h2 class="sec" id="x-dd">Differential diagnosis: look-alikes</h2><p class="note" style="margin:-4px 0 10px">Conditions that can be confused with ${esc(d.name)}, what they share, and the clues that tell them apart.</p><div class="card ddt"><div class="ddrow head"><div>Look-alike</div><div>What's similar</div><div>How to tell them apart</div></div>${DD[d.id].map(r=>`<div class="ddrow"><div class="nm">${r[1]&&D[r[1]]?`<a href="#d-${r[1]}">${esc(r[0])} →</a>`:esc(r[0])}${NEW_TXT.has(r[0])?NEWB:""}</div><div class="sim"><span class="lab">Similar</span>${esc(r[2])}</div><div><span class="lab">Key differences</span>${esc(r[3])}</div></div>`).join("")}</div>`;
@@ -1623,23 +1755,31 @@ function disease(d){
 
 /* Symptom finder */
 const SYM_SEL=new Set();
+let SYM_ALL=false, SYM_URGENT=false;
+const isUrgent=d=>(d.tags||[]).includes("emergency");
 function symptoms(){
   setTitle("Symptom finder"); markSide(null,null);
   const counts={}; ORDER.forEach(d=>(d.tags||[]).forEach(t=>counts[t]=(counts[t]||0)+1));
   const tags=Object.keys(counts).sort((x,y)=>counts[y]-counts[x]||x.localeCompare(y));
   let h=`<div class="crumbs"><a href="#home">Home</a>›<span>Symptom finder</span></div><h1>Symptom finder</h1><p class="lede">Pick one or more symptoms to see which neurological conditions commonly include them. This is a learning tool — it cannot diagnose you.</p>`;
-  h+=`<div class="card"><div class="chips" id="symchips">${tags.map(t=>`<button class="chip${SYM_SEL.has(t)?" on":""}" data-t="${esc(t)}">${esc(t)} <span style="opacity:.6">${counts[t]}</span></button>`).join("")}</div><p class="note" style="margin:12px 0 0"><button class="chip" id="symclear">Clear selection</button></p></div><div id="symres"></div>`;
+  h+=`<div class="card"><div class="symopts"><span>Show conditions with</span><div class="seg" id="symmode" role="group" aria-label="Match mode"><button type="button" data-m="any" class="${SYM_ALL?"":"on"}" aria-pressed="${!SYM_ALL}">any selected symptom</button><button type="button" data-m="all" class="${SYM_ALL?"on":""}" aria-pressed="${SYM_ALL}">all selected symptoms</button></div><label class="urg"><input type="checkbox" id="symurg"${SYM_URGENT?" checked":""}> Emergencies only</label></div><div class="chips" id="symchips">${tags.map(t=>`<button class="chip${SYM_SEL.has(t)?" on":""}" data-t="${esc(t)}">${esc(t)} <span style="opacity:.6">${counts[t]}</span></button>`).join("")}</div><p class="note" style="margin:12px 0 0"><button class="chip" id="symclear">Clear selection</button></p></div><div id="symres"></div>`;
   h+=disclaimer(); view.innerHTML=h; drawSym();
   $("#symchips").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;const t=b.dataset.t;SYM_SEL.has(t)?SYM_SEL.delete(t):SYM_SEL.add(t);b.classList.toggle("on");drawSym();});
   $("#symclear").onclick=()=>{SYM_SEL.clear();document.querySelectorAll("#symchips .chip").forEach(c=>c.classList.remove("on"));drawSym();};
+  $("#symmode").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;SYM_ALL=b.dataset.m==="all";document.querySelectorAll("#symmode button").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);});drawSym();});
+  $("#symurg").addEventListener("change",e=>{SYM_URGENT=e.target.checked;drawSym();});
 }
 function drawSym(){
   const el=$("#symres"); if(!el)return;
-  if(!SYM_SEL.size){el.innerHTML=`<p class="note" style="margin-top:18px">No symptoms selected yet.</p>`;return;}
+  if(!SYM_SEL.size&&!SYM_URGENT){el.innerHTML=`<p class="note" style="margin-top:18px">No symptoms selected yet.</p>`;return;}
   const sel=[...SYM_SEL];
-  const hits=ORDER.map(d=>({d,n:sel.filter(t=>(d.tags||[]).includes(t)).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n||a.d.name.localeCompare(b.d.name));
-  const em=sel.includes("emergency")||hits.slice(0,5).some(x=>(x.d.tags||[]).includes("emergency"));
-  el.innerHTML=(em?befast():"")+`<div class="subhead"><h2>${hits.length} matching condition${hits.length===1?"":"s"}</h2><span>sorted by number of matching symptoms</span></div><div class="grid">${hits.map(x=>dcard(x.d,`<div class="match" style="margin-top:6px">${x.n} of ${sel.length} selected · ${esc(x.d.area.short)}</div>`)).join("")}</div>`;
+  const hits=ORDER.map(d=>({d,n:sel.filter(t=>(d.tags||[]).includes(t)).length}))
+    .filter(x=>(!sel.length||(SYM_ALL?x.n===sel.length:x.n>0))&&(!SYM_URGENT||isUrgent(x.d)))
+    .sort((a,b)=>b.n-a.n||a.d.name.localeCompare(b.d.name));
+  const em=SYM_URGENT||sel.includes("emergency")||hits.slice(0,5).some(x=>isUrgent(x.d));
+  const how=sel.length?(SYM_ALL&&sel.length>1?"conditions that include every selected symptom":"sorted by number of matching symptoms"):"conditions that can be emergencies";
+  const empty=!hits.length?`<p class="note">No condition in the atlas lists ${SYM_ALL&&sel.length>1?"all of these symptoms together":"these symptoms"}${SYM_URGENT?" as an emergency":""}. Try “any selected symptom” or untick “Emergencies only”.</p>`:"";
+  el.innerHTML=(em?befast():"")+`<div class="subhead"><h2>${hits.length} matching condition${hits.length===1?"":"s"}</h2><span>${how}</span></div>${empty}<div class="grid">${hits.map(x=>dcard(x.d,`<div class="match" style="margin-top:6px">${sel.length?`${x.n} of ${sel.length} selected · `:""}${esc(x.d.area.short)}${isUrgent(x.d)?' · <span style="color:var(--red)">can be an emergency</span>':""}</div>`)).join("")}</div>`;
 }
 
 function updates(){
@@ -1660,7 +1800,7 @@ function about(){
   "Every condition page lists its references. Guideline and trial citations open a PubMed search for the exact title, which keeps the link working even if a publisher's URL changes.",
   "Symptoms and treatments are deliberately summarized; they are not complete prescribing information or a substitute for a clinical evaluation."])}</div>
   <h2>General references</h2><div class="card"><ol class="refs">${GENERAL_REFS.map(r=>`<li><a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a> <span class="ext">↗</span></li>`).join("")}</ol></div>
-  <h2>Using this site</h2><div class="card">${list(["Browse areas in the left panel (tap ☰ on phones) and expand an area to see its sub-areas and conditions.","Press / to jump to search; search covers names, symptoms, early signs, tests and drug names.","Use the Symptom finder to see conditions sharing a set of symptoms."])}</div>`+disclaimer();
+  <h2>Using this site</h2><div class="card">${list(["Browse areas in the left panel (tap ☰ on phones) and expand an area to see its sub-areas and conditions.","Press / to jump to search; search covers names, symptoms, early signs, tests and drug names.","Use the Symptom finder to see conditions sharing a set of symptoms; switch between any and all selected symptoms, or show emergencies only.","Save conditions to your study list with ☆ Save; open the list from Saved at the top. It is kept in this browser only.","Switch between light and dark mode with the sun/moon button; otherwise the site follows your device setting."])}</div>`+disclaimer();
 }
 
 
@@ -1680,11 +1820,89 @@ function learningCenter(){
  <div class="card k-upd"><h3>Choose your level</h3><p><b>Foundations:</b> begin with the everyday explanation and key concepts. <b>Scientific depth:</b> continue into pathways, cellular mechanisms and clinical relevance. Both levels are shown together so readers can move between them.</p></div>
  <div class="subhead"><h2>Core subjects</h2><span>${LEARN_MODULES.length} interconnected modules</span></div><div class="grid">${moduleCards}</div>
  <h2>Interactive symptom-to-anatomy explorer</h2><p class="note">Choose a symptom pattern to see broad nervous-system locations clinicians may consider. This is a learning aid, not a diagnostic tool.</p>
- <div class="card"><label for="localize" style="font-weight:600;display:block;margin-bottom:8px">Symptom pattern</label><select id="localize" class="chip" style="max-width:100%;border-radius:8px"><option value="weak">One-sided weakness</option><option value="numb">Numbness or tingling</option><option value="vision">Vision change</option><option value="balance">Imbalance or poor coordination</option><option value="memory">Memory or behavior change</option><option value="pain">Burning or electric pain</option></select><div id="localize-result" style="margin-top:14px" aria-live="polite"></div></div>`;
+ <div class="card"><label for="localize" style="font-weight:600;display:block;margin-bottom:8px">Symptom pattern</label><select id="localize" class="chip" style="max-width:100%;border-radius:8px"><option value="weak">One-sided weakness</option><option value="numb">Numbness or tingling</option><option value="vision">Vision change</option><option value="balance">Imbalance or poor coordination</option><option value="memory">Memory or behavior change</option><option value="pain">Burning or electric pain</option></select><div id="localize-result" style="margin-top:14px" aria-live="polite"></div></div>
+ <h2 class="sec" id="brainmap">Interactive brain map</h2><p class="note">Select a region to see what it does, which arteries supply it, what damage there typically causes, and related conditions in the atlas. Simplified side view of the left hemisphere; deep structures are shown as a dashed outline.</p>
+ <div class="card"><div class="bmap sel" id="bmap">${brainSVG()}<div class="rinfo" id="rinfo" aria-live="polite"></div></div><div class="rbtns" id="rbtns">${BRAIN.map(r=>`<button type="button" data-r="${r.id}" style="--c:${r.color}">${esc(r.short)}</button>`).join("")}</div></div>
+ <h2 class="sec" id="quiz">Localization challenge</h2><p class="note">Short cases: decide where the problem is, then check the explanation. Practice for students and the curious; real patients need a full examination.</p>
+ <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="qscore" id="qscore"></span><button type="button" class="chip" id="qreset">Start over</button></div><div id="quizbody"></div></div>`;
  LEARN_MODULES.forEach(m=>{h+=`<section class="card sec" id="learn-${m.id}" style="margin-top:14px"><h2 style="margin-top:0">${esc(m.title)}</h2><p class="lede">${esc(m.intro)}</p><figure class="learn-figure"><img src="assets/learning-${m.id}.svg" alt="${esc(m.title)} — original educational schematic" loading="lazy"><figcaption>Original schematic for learning. Simplified to highlight key structures and relationships; not to scale and not intended as a diagnostic image.</figcaption></figure><h3>In plain language</h3><p>${esc(m.plain)}</p><details><summary style="cursor:pointer;font-weight:600;color:var(--accent);padding:8px 0">Scientific depth</summary><p>${esc(m.detail)}</p></details><h3 style="margin-top:14px">Key topics</h3>${list(m.topics)}</section>`;});
  h+=`<h2>How the topics connect</h2><div class="card"><p><b>Anatomy</b> describes where a process occurs; <b>physiology</b> explains normal function; <b>pathophysiology</b> describes what changes in disease; <b>symptoms and examination</b> reveal the resulting pattern; <b>diagnostics</b> test possible explanations; and <b>treatment</b> targets a cause, mechanism or consequence.</p><p class="note">Scientific explanations evolve. Mechanisms described as emerging or uncertain should not be interpreted as established causes or proven treatment targets.</p></div>`+disclaimer();
- view.innerHTML=h;drawLocalizer();
+ view.innerHTML=h;drawLocalizer();drawBrain(BRAIN_SEL);drawQuiz();
  $("#localize").addEventListener("change",drawLocalizer);
+ const pick=e=>{const r=e.target.closest("[data-r]");if(r)drawBrain(r.dataset.r);};
+ $("#bmap").addEventListener("click",pick);$("#rbtns").addEventListener("click",pick);
+ $("#bmap").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const r=e.target.closest("[data-r]");if(r){e.preventDefault();drawBrain(r.dataset.r);}}});
+ $("#quizbody").addEventListener("click",e=>{const b=e.target.closest("[data-qo]");if(!b)return;const q=+b.dataset.q;if(QZ[q]!==undefined)return;QZ[q]=+b.dataset.qo;drawQuiz();});
+ $("#qreset").onclick=()=>{for(const k in QZ)delete QZ[k];drawQuiz();};
+}
+/* Brain map */
+const BRAIN=[
+ {id:"frontal",name:"Frontal lobe",short:"Frontal",color:"#1971c2",supply:"Middle cerebral artery (outer surface) and anterior cerebral artery (inner surface)",
+  fn:"Planning, judgment, attention and personality; voluntary movement (primary motor cortex); turning the eyes toward the opposite side; speech production (Broca area, usually on the left).",
+  lesion:"Weakness of the opposite face and arm (MCA) or leg (ACA); halting, effortful speech with good understanding (Broca aphasia) on the dominant side; apathy, disinhibition and poor planning; eyes deviating toward the side of the lesion.",
+  ids:["acute-ischemic-stroke","ftd","glioblastoma","meningioma","focal-epilepsy","severe-tbi"]},
+ {id:"parietal",name:"Parietal lobe",short:"Parietal",color:"#7048e8",supply:"Middle cerebral artery; anterior cerebral artery on the inner surface",
+  fn:"Touch, position sense and the body map (primary sensory cortex); spatial attention; reading, writing and calculation.",
+  lesion:"Numbness and poor position sense on the opposite side; not recognizing objects by touch; ignoring the left side of space (right-sided lesions); trouble with writing, arithmetic, left–right and finger naming (left-sided lesions); loss of the lower opposite visual field.",
+  ids:["acute-ischemic-stroke","alzheimers","brain-metastases","focal-epilepsy"]},
+ {id:"temporal",name:"Temporal lobe",short:"Temporal",color:"#2b8a3e",supply:"Middle cerebral artery (lower division); posterior cerebral artery for the inner (medial) part",
+  fn:"Hearing; understanding language (Wernicke area, usually left); forming new memories (hippocampus); emotion and smell.",
+  lesion:"Fluent speech with poor comprehension (dominant side); trouble forming new memories; loss of the upper opposite visual field (‘pie in the sky’); seizures with déjà vu, odd smells or a rising stomach feeling.",
+  ids:["focal-epilepsy","alzheimers","hsv-encephalitis","autoimmune-encephalitis","ftd"]},
+ {id:"occipital",name:"Occipital lobe",short:"Occipital",color:"#e67700",supply:"Posterior cerebral artery",
+  fn:"Vision: the primary visual cortex and early visual processing.",
+  lesion:"Loss of the same half of the visual field in both eyes (homonymous hemianopia), often with central vision spared; visual aura or hallucinations; cortical blindness if both sides are affected.",
+  ids:["acute-ischemic-stroke","migraine","dlb"]},
+ {id:"cerebellum",name:"Cerebellum",short:"Cerebellum",color:"#c2255c",supply:"Superior cerebellar (SCA), anterior inferior (AICA) and posterior inferior (PICA) cerebellar arteries",
+  fn:"Coordination, balance, timing and smoothness of movement, eye-movement control and motor learning.",
+  lesion:"Clumsiness on the same side as the lesion, overshooting when reaching, tremor that worsens near the target, wide-based unsteady walking, nystagmus and slurred ‘scanning’ speech.",
+  ids:["friedreich-ataxia","ms","acute-ischemic-stroke","ich","atypical-parkinsonism"]},
+ {id:"brainstem",name:"Brainstem (midbrain, pons, medulla)",short:"Brainstem",color:"#c92a2a",supply:"Vertebral and basilar arteries (posterior circulation)",
+  fn:"Nuclei of cranial nerves III–XII (eye movements, face, hearing, swallowing); all long pathways between brain and spinal cord; wakefulness, breathing and heart-rate control.",
+  lesion:"‘Crossed’ findings — a cranial-nerve problem on one side with weakness or numbness of the body on the other; double vision, vertigo, trouble swallowing or speaking; reduced consciousness.",
+  ids:["acute-ischemic-stroke","ms","nmosd","als"]},
+ {id:"deep",name:"Deep structures: basal ganglia, thalamus and internal capsule",short:"Deep structures",color:"#0c8599",supply:"Small penetrating (lenticulostriate) branches of the middle cerebral artery; thalamus from posterior cerebral artery branches",
+  fn:"Basal ganglia start, scale and smooth movement; the thalamus relays sensation and supports alertness; the internal capsule carries tightly packed motor and sensory fibers.",
+  lesion:"Slowness and stiffness (parkinsonism), tremor, chorea or dystonia; a small stroke in the internal capsule can cause pure weakness of the opposite face, arm and leg; thalamic lesions cause opposite-side numbness or later pain. A common site of hypertensive hemorrhage.",
+  ids:["parkinsons","huntingtons","dystonia","ich","atypical-parkinsonism","acute-ischemic-stroke"]}
+];
+let BRAIN_SEL="frontal";
+function brainSVG(){
+ const P={
+  brainstem:`<path d="M235 226C238 245 239 265 240 296H262C262 265 264 245 268 224Z"/>`,
+  cerebellum:`<path d="M275 222C285 212 315 214 345 216C370 222 378 250 360 268C340 284 300 284 282 270C268 258 266 236 275 222Z"/>`,
+  frontal:`<path d="M190 36C130 34 70 62 50 115C40 145 48 172 72 182C88 186 100 180 110 175C140 160 175 152 205 150Z"/>`,
+  parietal:`<path d="M190 36C240 32 290 42 322 72L302 160C292 152 282 144 275 140C250 143 228 147 205 150Z"/>`,
+  occipital:`<path d="M322 72C350 92 372 125 372 160C372 185 362 204 340 212C326 216 312 216 300 214C306 200 306 180 302 160Z"/>`,
+  temporal:`<path d="M110 175C140 160 175 152 205 150C228 147 250 143 275 140C282 144 292 152 302 160C306 180 306 200 300 214C270 226 220 232 170 226C140 222 112 210 106 195C104 186 106 180 110 175Z"/>`,
+  deep:`<ellipse cx="205" cy="112" rx="44" ry="24" fill-opacity=".85"/>`};
+ const L={frontal:[112,112],parietal:[252,92],occipital:[338,150],temporal:[205,196],cerebellum:[322,254],brainstem:[252,262],deep:[205,116]};
+ const T={brainstem:"Stem",deep:"Deep"};
+ return `<svg viewBox="30 20 360 285" role="group" aria-label="Brain regions">${["brainstem","cerebellum","frontal","parietal","occipital","temporal","deep"].map(id=>{const r=BRAIN.find(x=>x.id===id);return `<g class="rg${id==="deep"?" deep":""}" data-r="${id}" tabindex="0" role="button" aria-label="${esc(r.name)}" style="fill:${r.color}">${P[id]}<text class="lbl" x="${L[id][0]}" y="${L[id][1]}" text-anchor="middle"${id==="brainstem"?` transform="rotate(-82 ${L[id][0]} ${L[id][1]})"`:""}>${T[id]||r.short}</text></g>`;}).join("")}</svg>`;
+}
+function drawBrain(id){
+ const r=BRAIN.find(x=>x.id===id);if(!r||!$("#rinfo"))return;BRAIN_SEL=id;
+ document.querySelectorAll("#bmap .rg").forEach(g=>{const on=g.dataset.r===id;g.classList.toggle("on",on);g.setAttribute("aria-pressed",on);});
+ document.querySelectorAll("#rbtns button").forEach(b=>b.classList.toggle("on",b.dataset.r===id));
+ const links=r.ids.filter(i=>D[i]).map(i=>`<a class="chip" href="#d-${i}">${esc(D[i].name)}</a>`).join("");
+ $("#rinfo").innerHTML=`<h3 style="color:${r.color}">${esc(r.name)}</h3><p class="sup">Blood supply: ${esc(r.supply)}</p><dl style="margin:0"><dt>What it does</dt><dd>${esc(r.fn)}</dd><dt>Typical signs when damaged</dt><dd>${esc(r.lesion)}</dd><dt>Related conditions</dt><dd><div class="chips" style="margin-top:6px">${links}</div></dd></dl>`;
+}
+/* Localization challenge */
+const QUIZ=[
+ {q:"A 68-year-old suddenly develops weakness of the right face and arm. Speech is slow, halting and effortful, but he follows commands correctly.",o:["Left frontal lobe","Right parietal lobe","Cerebellum","Left occipital lobe"],a:0,x:"Right face and arm weakness points to the left motor cortex; non-fluent speech with preserved understanding is Broca aphasia, also in the left frontal lobe (upper branch of the middle cerebral artery). This is a stroke emergency.",id:"acute-ischemic-stroke"},
+ {q:"A 35-year-old wakes with the whole left side of her face drooping — she cannot wrinkle her forehead or close her left eye. Arms, legs and speech are normal.",o:["Right frontal lobe stroke","Left facial nerve (peripheral)","Brainstem stroke","Neuromuscular junction"],a:1,x:"Weakness of the entire half of the face, including the forehead, with nothing else points to the facial nerve itself — typical of Bell's palsy. A stroke in the cortex usually spares the forehead because that area gets input from both hemispheres.",id:"bells-palsy"},
+ {q:"After a stroke, a man eats only the food on the right side of his plate, shaves only the right side of his face, and does not seem aware that anything is wrong.",o:["Left temporal lobe","Right parietal lobe","Left frontal lobe","Spinal cord"],a:1,x:"Ignoring the left side of space (hemispatial neglect) with unawareness of the deficit is characteristic of damage to the right (usually non-dominant) parietal lobe.",id:"acute-ischemic-stroke"},
+ {q:"A woman suddenly cannot see anything to her right in either eye. Strength, sensation and speech are normal.",o:["Right optic nerve","Optic chiasm","Left occipital lobe","Right occipital lobe"],a:2,x:"Loss of the same (right) half of the visual field in both eyes is a homonymous hemianopia, caused by a lesion behind the chiasm on the opposite (left) side — most often a stroke of the left posterior cerebral artery affecting the occipital lobe.",id:"acute-ischemic-stroke"},
+ {q:"Sudden vertigo, hoarseness and trouble swallowing, with numbness of the left face, loss of pain and temperature on the right body, and clumsiness of the left arm.",o:["Right internal capsule","Left lateral medulla","Left cerebellar hemisphere only","Right parietal lobe"],a:1,x:"‘Crossed’ findings — face on one side, body on the other — plus vertigo and swallowing trouble localize to the brainstem: the left lateral medulla (Wallenberg syndrome), usually from a vertebral or PICA occlusion.",id:"acute-ischemic-stroke"},
+ {q:"Over months, a woman notices drooping eyelids and double vision that are worse in the evening, and her jaw tires while chewing. Reflexes and sensation are normal.",o:["Neuromuscular junction","Peripheral nerves","Basal ganglia","Cerebellum"],a:0,x:"Fatigable weakness of eye, eyelid and chewing muscles that worsens with use and improves with rest, with normal reflexes and sensation, is typical of myasthenia gravis — a disorder of the neuromuscular junction.",id:"myasthenia-gravis"},
+ {q:"Over two days a young man develops weakness of both legs, numbness from the navel down, and cannot pass urine. Arms and face are normal.",o:["Both frontal lobes","Thoracic spinal cord","Peripheral nerves of the legs","Brainstem"],a:1,x:"Weakness of both legs with a sensory ‘level’ on the trunk and bladder involvement localizes to the spinal cord — the navel corresponds to about the T10 level. This needs urgent MRI; causes include transverse myelitis and cord compression.",id:"transverse-myelitis"}
+];
+const QZ={};
+function drawQuiz(){
+ const el=$("#quizbody");if(!el)return;
+ const done=Object.keys(QZ).length, right=Object.keys(QZ).filter(k=>QZ[k]===QUIZ[k].a).length;
+ $("#qscore").textContent=done?`Score: ${right} of ${done} answered${done===QUIZ.length?" — all done":""}`:`${QUIZ.length} cases`;
+ el.innerHTML=QUIZ.map((x,i)=>{const ch=QZ[i],ans=ch!==undefined;return `<div class="qz"><p class="q">${i+1}. ${esc(x.q)}</p><div class="qopts">${x.o.map((o,j)=>`<button type="button" data-q="${i}" data-qo="${j}"${ans?" disabled":""} class="${ans&&j===x.a?"ok":ans&&j===ch?"no":""}">${esc(o)}</button>`).join("")}</div>${ans?`<div class="qexp"><b>${ch===x.a?"Correct.":"Not quite."}</b> ${esc(x.x)}${D[x.id]?` <a href="#d-${x.id}" style="color:var(--accent);font-weight:600;text-decoration:none">Open ${esc(D[x.id].name)} →</a>`:""}</div>`:""}</div>`;}).join("");
 }
 function drawLocalizer(){
  const el=$("#localize-result");if(!el)return;
@@ -1745,6 +1963,9 @@ function clinicalCenter(){
  let h=`<div class="crumbs"><a href="#home">Home</a>›<span>Clinical &amp; research</span></div><h1>Clinical &amp; research library</h1><p class="lede">A practical companion to the disease encyclopedia: how neurological conditions are investigated, how treatment classes work, and where to follow emerging evidence.</p>
  <div class="card k-early"><h3>Clinical-use note</h3><p>These summaries are educational, not prescribing guidance. Test selection and medication decisions depend on the clinical question, individual history and current professional guidance. Drug examples are not endorsements.</p></div>
  <h2>Neurological diagnostic tests</h2><div class="grid">${TESTS.map(x=>`<div class="card"><b>${esc(x[0])}</b><p class="note">${esc(x[1])}</p></div>`).join("")}</div>
+ <h2 class="sec" id="gcs">Glasgow Coma Scale calculator</h2><p class="note">Pick the best response in each category. The total (3–15) describes level of consciousness, for example after head injury; it is always read together with the three parts.</p>
+ <div class="card"><div class="gcs" id="gcsform">${GCS.map(g=>`<fieldset><legend>${esc(g.name)}</legend>${g.opts.map(([v,t])=>`<label><input type="radio" name="gcs-${g.k}" value="${v}"${GCS_VAL[g.k]===v?" checked":""}><span><b>${v}</b> — ${esc(t)}</span></label>`).join("")}</fieldset>`).join("")}</div><div class="gcsout" id="gcsout" aria-live="polite"></div>
+ <p class="note" style="margin:10px 0 0">If a part cannot be tested (for example eyes swollen shut, or a breathing tube preventing speech), clinicians record it as “not testable” rather than scoring 1. A learning aid only — not for clinical decisions. See <a href="#d-concussion" style="color:var(--accent)">Concussion</a> and <a href="#d-severe-tbi" style="color:var(--accent)">Moderate–severe TBI</a>.</p></div>
  <h2>Medication and treatment classes</h2><p class="note">A mechanism-oriented overview, not a complete formulary. Check current labeling, contraindications, monitoring and local approvals.</p><div class="grid">${DRUG_CLASSES.map(x=>`<div class="card"><b>${esc(x[0])}</b><p class="note">${esc(x[1])}</p></div>`).join("")}</div>
  <h2>Disease coverage expansion checklist</h2><p class="note">These are priority topics to verify and develop as dedicated, referenced entries in the disease encyclopedia. Their listing here does not imply that every entry is already present.</p><div class="grid">${COVERAGE.map(x=>`<div class="card"><b>${esc(x[0])}</b><p class="note">${esc(x[1])}</p></div>`).join("")}</div>
  <h2>Emerging therapies &amp; research themes</h2><div class="grid">${RESEARCH.map(x=>`<div class="card"><b>${esc(x[0])}</b><p class="note">${esc(x[1])}</p></div>`).join("")}</div>
@@ -1759,8 +1980,22 @@ function clinicalCenter(){
  </ul><p class="note">For every disease entry, the long-term editorial standard should include a last-reviewed date, evidence level, guideline date, regulatory status and direct primary references. Clinical trial recruitment status should always be checked at the source.</p></div>
  <h2>Interactive disease comparison</h2><p class="note">Compare two conditions already in the NeuroAtlas database. The comparison summarizes their descriptions and symptom lists; it is not a diagnostic ranking.</p>
  <div class="card"><div class="two"><div><label for="compare-a" style="font-weight:600;display:block">First condition</label><select id="compare-a" class="chip" style="width:100%;border-radius:8px">${ORDER.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join("")}</select></div><div><label for="compare-b" style="font-weight:600;display:block">Second condition</label><select id="compare-b" class="chip" style="width:100%;border-radius:8px">${ORDER.map((d,i)=>`<option value="${d.id}" ${i===1?"selected":""}>${esc(d.name)}</option>`).join("")}</select></div></div><div id="compare-result" style="margin-top:14px" aria-live="polite"></div></div>`+disclaimer();
- view.innerHTML=h;drawComparison();
+ view.innerHTML=h;drawComparison();drawGCS();
  $("#compare-a").addEventListener("change",drawComparison);$("#compare-b").addEventListener("change",drawComparison);
+ $("#gcsform").addEventListener("change",e=>{const m=e.target.name.match(/^gcs-(\w)$/);if(m){GCS_VAL[m[1]]=+e.target.value;drawGCS();}});
+}
+const GCS=[
+ {k:"e",name:"Eye opening (E)",opts:[[4,"Spontaneous"],[3,"To sound"],[2,"To pressure"],[1,"None"]]},
+ {k:"v",name:"Verbal response (V)",opts:[[5,"Oriented"],[4,"Confused"],[3,"Words"],[2,"Sounds"],[1,"None"]]},
+ {k:"m",name:"Motor response (M)",opts:[[6,"Obeys commands"],[5,"Localizes to pressure"],[4,"Normal flexion (withdraws)"],[3,"Abnormal flexion"],[2,"Extension"],[1,"None"]]}
+];
+const GCS_VAL={e:4,v:5,m:6};
+function drawGCS(){
+ const el=$("#gcsout");if(!el)return;
+ const t=GCS_VAL.e+GCS_VAL.v+GCS_VAL.m;
+ const [cls,lab,txt]=t>=13?["mild","Mild (13–15)","In head injury, 13–15 is classed as mild; a lower or falling score needs prompt reassessment."]:t>=9?["mod","Moderate (9–12)","In head injury, 9–12 is classed as moderate and needs urgent evaluation and imaging."]:["sev","Severe (3–8)","A score of 8 or less generally means coma; it is an emergency, and clinicians assess the need to protect the airway."];
+ el.className="gcsout "+cls;
+ el.innerHTML=`<div><b>GCS ${t}</b><span class="note"> / 15</span><div class="note" style="margin-top:4px">E${GCS_VAL.e} V${GCS_VAL.v} M${GCS_VAL.m}</div></div><div style="flex:1;min-width:220px"><b style="font-family:var(--sans);font-size:15px">${lab}</b><div style="font-size:13.5px;margin-top:2px">${txt}</div></div>`;
 }
 function drawComparison(){
  const el=$("#compare-result");if(!el)return;
@@ -1795,6 +2030,7 @@ function route(){
   document.querySelectorAll(".toplinks a").forEach(a=>a.classList.toggle("on",a.dataset.v===(h||"home")));
   if(h.startsWith("d-")&&D[h.slice(2)])disease(D[h.slice(2)]);
   else if(h.startsWith("a-")&&AREAS.find(a=>a.id===h.slice(2)))area(AREAS.find(a=>a.id===h.slice(2)));
+  else if(h.startsWith("sym-")){let t="";try{t=decodeURIComponent(h.slice(4));}catch(e){}SYM_SEL.clear();if(t)SYM_SEL.add(t);SYM_ALL=false;SYM_URGENT=false;document.querySelector('.toplinks a[data-v="symptoms"]').classList.add("on");symptoms();}
   else if(h==="symptoms")symptoms(); else if(h==="updates")updates(); else if(h==="about")about(); else if(h==="learn"||h.startsWith("learn-")){learningCenter();if(h.startsWith("learn-"))document.getElementById(h)?.scrollIntoView();} else if(h==="clinical")clinicalCenter(); else home();
   if(!h.startsWith("learn-"))window.scrollTo(0,0);
 }
@@ -1809,6 +2045,13 @@ document.addEventListener("click",e=>{if(!e.target.closest(".search"))$("#result
 document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==qi){e.preventDefault();qi.focus();}});
 $("#navbtn").onclick=()=>document.body.classList.toggle("nav");
 $("#scrim").onclick=()=>document.body.classList.remove("nav");
+document.addEventListener("click",e=>{const s=e.target.closest("[data-save]");if(s){toggleSave(s.dataset.save);return;}const u=e.target.closest("[data-unsave]");if(u){toggleSave(u.dataset.unsave);return;}if(e.target.closest("#savedlist a"))document.body.classList.remove("saved");});
+$("#savedbtn").onclick=()=>{drawSaved();document.body.classList.add("saved");};
+$("#drawerx").onclick=$("#dscrim").onclick=()=>document.body.classList.remove("saved");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.body.classList.remove("saved","nav");});
+$("#themebtn").onclick=()=>{const t=isDark()?"light":"dark";document.documentElement.dataset.theme=t;store.set("neuroatlas_theme",t);drawThemeIcon();};
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",drawThemeIcon);}catch(e){}
+drawSaved();drawThemeIcon();
 route();
 </script>
 </body>
